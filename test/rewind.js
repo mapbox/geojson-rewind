@@ -31,3 +31,13 @@ test('passthrough', function(t) {
     t.equal(rewind(null), null);
     t.end();
 });
+
+test('rewinding a collapsed ring twice preserves vertex order', function(t) {
+    var ring = [[0, 0], [1, 1], [2, 2], [0, 0]];
+    var polygon = {type: 'Polygon', coordinates: [ring.slice()]};
+    rewind(polygon);
+    t.deepEqual(polygon.coordinates[0], ring, 'zero signed area has no winding direction');
+    rewind(polygon);
+    t.deepEqual(polygon.coordinates[0], ring, 'a second pass leaves the same order');
+    t.end();
+});

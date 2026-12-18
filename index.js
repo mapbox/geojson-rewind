@@ -40,5 +40,6 @@ function rewindRing(ring, dir) {
         err += Math.abs(area) >= Math.abs(k) ? area - m + k : k - m + area;
         area = m;
     }
-    if (area + err >= 0 !== !!dir) ring.reverse();
+    var signedArea = area + err;
+    if (signedArea && (signedArea > 0) !== !!dir) ring.reverse();
 }
