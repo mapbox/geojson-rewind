@@ -31,3 +31,14 @@ test('passthrough', function(t) {
     t.equal(rewind(null), null);
     t.end();
 });
+
+test('rewinding a collinear ring leaves the vertices in place', function(t) {
+    var ring = [[0, 0], [1, 1], [2, 2], [0, 0]];
+    var polygon = {type: 'Polygon', coordinates: [ring]};
+    var original = ring.slice();
+    rewind(polygon);
+    t.deepEqual(ring, original);
+    rewind(polygon);
+    t.deepEqual(ring, original);
+    t.end();
+});
